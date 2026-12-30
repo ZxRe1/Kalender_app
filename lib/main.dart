@@ -11,7 +11,7 @@ final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
 Future<void> initNotifications() async {
   tz.initializeTimeZones();
   const AndroidInitializationSettings androidInit =
-      AndroidInitializationSettings('@mipmap/ic_launcher');
+      AndroidInitializationSettings('@drawable/ic_launcher');
   const InitializationSettings initSettings =
       InitializationSettings(android: androidInit);
   await flutterLocalNotificationsPlugin.initialize(initSettings);
@@ -19,7 +19,11 @@ Future<void> initNotifications() async {
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await initNotifications();
+  try {
+    await initNotifications();
+  } catch (e) {
+    debugPrint('Notification init error: $e');
+  }
   runApp(const KalenderApp());
 }
 

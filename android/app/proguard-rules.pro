@@ -1,0 +1,5 @@
+-keep class com.tekartik.sqflite.** { *; }
+-keep class sqflite.** { *; }
+-keep class io.flutter.plugins.sqflite.** { *; }
+-keep class io.flutter.plugins.sharedpreferences.** { *; }
+-keep class com.dexterous.** { *; }
