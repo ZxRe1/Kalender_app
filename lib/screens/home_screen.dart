@@ -74,9 +74,10 @@ class _Dashboard extends StatelessWidget {
   Widget build(BuildContext context) {
     final provider = context.watch<AppProvider>();
     final now = DateTime.now();
-    final todayEvents = provider.events
-        .where((e) => e.dateTime.year == now.year && e.dateTime.month == now.month && e.dateTime.day == now.day)
-        .toList();
+    final todayEvents = provider.events.where((e) =>
+        e.dateTime.year == now.year &&
+        e.dateTime.month == now.month &&
+        e.dateTime.day == now.day).toList();
     final upcoming = provider.events.where((e) => e.dateTime.isAfter(now)).take(5).toList();
 
     return SafeArea(
@@ -84,7 +85,7 @@ class _Dashboard extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
         children: [
           Text(
-            DateFormat('EEEE, d MMMM y', 'id_ID').format(now),
+            DateFormat('EEEE, d MMMM y').format(now),
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   color: Theme.of(context).colorScheme.onSurface.withOpacity(0.7),
                 ),
@@ -148,9 +149,9 @@ class _Dashboard extends StatelessWidget {
                         child: Icon(Icons.event, color: Theme.of(context).colorScheme.secondary),
                       ),
                       title: Text(e.title, style: const TextStyle(fontWeight: FontWeight.w600)),
-                      subtitle: Text(DateFormat('d MMM y • HH:mm', 'id_ID').format(e.dateTime)),
-
-),
+                      subtitle: Text(DateFormat('d MMM y • HH:mm').format(e.dateTime)),
+                    ),
+                  ),
                 )),
         ],
       ),

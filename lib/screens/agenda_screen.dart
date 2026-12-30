@@ -84,7 +84,7 @@ class _AgendaScreenState extends State<AgendaScreen> {
                             subtitle: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(DateFormat('EEEE, d MMM y • HH:mm', 'id_ID').format(e.dateTime)),
+                                Text(DateFormat('EEEE, d MMM y • HH:mm').format(e.dateTime)),
                                 if (e.description.isNotEmpty) Text(e.description, maxLines: 2, overflow: TextOverflow.ellipsis),
                               ],
                             ),

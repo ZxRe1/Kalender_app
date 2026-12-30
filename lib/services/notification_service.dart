@@ -5,7 +5,8 @@ class NotificationService {
   static final FlutterLocalNotificationsPlugin _plugin =
       FlutterLocalNotificationsPlugin();
 
-  static Future<void> scheduleNotification(int id, String title, String body, DateTime when) async {
+  static Future<void> scheduleNotification(
+      int id, String title, String body, DateTime when) async {
     if (when.isBefore(DateTime.now())) return;
     final scheduled = tz.TZDateTime.from(when, tz.local);
     await _plugin.zonedSchedule(

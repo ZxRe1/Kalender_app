@@ -86,7 +86,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
           ),
           const SizedBox(height: 16),
           Text(
-            DateFormat('EEEE, d MMMM y', 'id_ID').format(_selectedDay),
+            DateFormat('EEEE, d MMMM y').format(_selectedDay),
             style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),

@@ -127,7 +127,7 @@ class _AddEventScreenState extends State<AddEventScreen> {
                         contentPadding: EdgeInsets.zero,
                         leading: const Icon(Icons.calendar_today),
                         title: const Text('Tanggal'),
-                        subtitle: Text(DateFormat('EEEE, d MMMM y', 'id_ID').format(_dateTime)),
+                        subtitle: Text(DateFormat('EEEE, d MMMM y').format(_dateTime)),
                         trailing: TextButton(onPressed: _pickDate, child: const Text('Ubah')),
                       ),
                       const Divider(),
